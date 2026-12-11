@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Me conozco y me quiero como soy!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#dff3ff;--card:#fff;--ink:#27235c;--sun:#ffd23f;--coral:#c93252;--soft:#eef0ff;--ok:#d4f5dc;--no:#ffe1e1}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#17153b;--card:#24215a;--ink:#f3f2ff;--soft:#34307a;--ok:#1d5a35;--no:#6e2638}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 1.15rem/1.55 Nunito,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1,h2,h3{font-family:'Baloo 2',cursive;line-height:1.15;margin:.5em 0}
+h1{font-size:clamp(2rem,8vw,3.4rem)}h2{font-size:2rem}
+section{background:var(--card);border-radius:28px;padding:22px;text-align:center}
+button,input{font:inherit;color:inherit;border-radius:16px;border:3px solid var(--soft);padding:10px 16px}
+button{background:var(--soft);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--coral)}
+.main{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:800}
+.sel{background:var(--sun);border-color:var(--sun);color:#27235c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.box{background:var(--soft);border-radius:20px;padding:14px}
+.pic{font-size:3rem;display:block}
+.mirror{width:230px;margin:10px auto;padding:34px 0;font-size:3.2rem;border:10px solid var(--sun);border-radius:50%;background:var(--bg)}
+.opts{display:grid;gap:8px}
+.ok{background:var(--ok)}.no{background:var(--no)}
+.msg{border-radius:16px;padding:10px;margin:10px 0}.msg:empty{display:none}
+input{width:100%;background:var(--card);margin-bottom:10px}
+label{display:block;text-align:left}
+nav{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+progress{width:100%;accent-color:var(--coral)}
+</style>
+</head>
+<body>
+<main>
+<progress id="bar" max="6" value="0" aria-label="Avance"></progress>
+<button id="voz">🔊 Escuchar</button>
+
+<section>
+<h1>¡ME CONOZCO Y ME QUIERO COMO SOY!</h1>
+<div class="mirror" role="img" aria-label="Niños y niñas sonriendo frente a un espejo">👧🏽👦🏻<br>🧒🏾😊</div>
+<p>¡Hola, pequeños! Hoy descubriremos lo maravillosos que somos. Aprenderemos a reconocer nuestras cualidades, gustos, habilidades y emociones. ¡Todos somos únicos y especiales!</p>
+<button class="main" data-go="1">¡COMENZAR!</button>
+</section>
+
+<section hidden>
+<h2>¿Quién soy?</h2>
+<p>Conocernos significa saber cómo somos, qué nos gusta, qué cosas podemos hacer, cómo nos sentimos y qué nos hace diferentes de los demás.</p>
+<div class="grid">
+<div class="box"><span class="pic">👀📏</span><h3>Mis características</h3>Cómo soy físicamente: mi cabello, mis ojos y mi estatura.</div>
+<div class="box"><span class="pic">⚽🍓🎨</span><h3>Mis gustos</h3>Los juegos, comidas, colores y actividades que disfruto.</div>
+<div class="box"><span class="pic">🎤💃🏃</span><h3>Mis habilidades</h3>Lo que puedo hacer: dibujar, cantar, bailar, correr o ayudar.</div>
+<div class="box"><span class="pic">😄😢😠😨</span><h3>Mis emociones</h3>Cómo me siento cuando estoy alegre, triste, enojado o asustado.</div>
+</div>
+</section>
+
+<section hidden>
+<h2>Descubro mis cualidades</h2>
+<p>Las cualidades son características positivas que tenemos y que nos hacen especiales. Por ejemplo, ser amable, respetuoso, alegre, responsable, creativo o ayudar a los demás.</p>
+<h3>Descubre tus cualidades</h3>
+<p>Toca las que se parecen a ti.</p>
+<div class="grid cualidades"></div>
+<p class="msg ok" aria-live="polite"></p>
+</section>
+
+<section hidden>
+<h2>Aprendo a quererme</h2>
+<p>La autoestima es querernos, valorarnos y reconocer que somos importantes. Significa aceptar cómo somos, confiar en nuestras capacidades y recordar que todos tenemos cualidades que nos hacen especiales.</p>
+<div class="grid">
+<div class="box"><span class="pic">👦🏽🧩</span>Luis se equivoca y decide volver a intentarlo.<h3>¡Puedo aprender cosas nuevas!</h3></div>
+<div class="box"><span class="pic">👧🏻🖍️</span>Ana reconoce que es buena dibujando.<h3>¡Tengo muchas cualidades!</h3></div>
+<div class="box"><span class="pic">🧒🏿🌈</span>Leo se siente diferente y comprende que todos somos únicos.<h3>¡No necesito ser igual a los demás!</h3></div>
+<div class="box"><span class="pic">👧🏽🌟</span>Rosa está orgullosa de haber aprendido algo nuevo.<h3>¡Soy importante!</h3></div>
+</div>
+<h3>¡Me quiero y me acepto como soy! 💛</h3>
+</section>
+
+<section hidden>
+<h2>¡Ahora es tu turno!</h2>
+<h3>1. Así soy yo</h3>
+<label>¿Cómo me llamo?<input id="nombre" autocomplete="off"></label>
+<label>¿Qué me gusta hacer?<input></label>
+<label>¿Cuál es mi comida favorita?<input></label>
+<label>¿Qué actividad realizo bien?<input></label>
+<label>¿Qué es lo que más me gusta de mí?<input></label>
+<h3>2. Reconozco mis cualidades</h3>
+<div class="grid cualidades"></div>
+<p class="msg ok" aria-live="polite"></p>
+<h3>3. ¿Qué harías tú?</h3>
+<div id="casos"></div>
+</section>
+
+<section hidden>
+<h2>Compruebo lo que aprendí</h2>
+<div id="quiz"></div>
+<h3 id="nota" aria-live="polite"></h3>
+</section>
+
+<section hidden>
+<h2>¡Felicitaciones!</h2>
+<span class="pic" role="img" aria-label="Niños y niñas felices">🎉👧🏽👦🏻🧒🏾🎈</span>
+<p>Hoy aprendiste que eres una persona única, valiosa y especial. Reconoce tus cualidades, confía en tus habilidades y recuerda que siempre puedes aprender cosas nuevas. ¡Quiérete y valórate tal como eres!</p>
+<p class="box" id="diploma"></p>
+<button class="main" id="reiniciar">¡VOLVER A APRENDER!</button>
+</section>
+
+<nav><button id="atras">⬅ Atrás</button><button id="sig" class="main">Siguiente ➡</button></nav>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pages=$$('section'), elegidas=new Set();
+let actual=0;
+
+function ir(n){
+  actual=n; speechSynthesis?.cancel();
+  pages.forEach((p,i)=>p.hidden=i!==n);
+  $('#bar').value=n;
+  $('nav').hidden=n===0;
+  $('#sig').hidden=n===pages.length-1;
+  if(n===pages.length-1){
+    const nombre=$('#nombre').value.trim()||'Campeón o campeona';
+    $('#diploma').textContent=`🏅 ${nombre}, eres especial`+(elegidas.size?`: ${[...elegidas].join(', ')}.`:'.');
+  }
+  scrollTo(0,0);
+}
+$('[data-go]').onclick=()=>ir(1);
+$('#atras').onclick=()=>ir(actual-1);
+$('#sig').onclick=()=>ir(actual+1);
+$('#reiniciar').onclick=()=>location.reload();
+$('#voz').onclick=()=>{
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(pages[actual].innerText);
+  u.lang='es-PE';u.rate=.85;speechSynthesis.speak(u);
+};
+
+const C=[['🤝','Amable'],['🙏','Respetuoso(a)'],['😄','Alegre'],['🎒','Responsable'],['🎨','Creativo(a)'],['💪','Ayudo a los demás']];
+$$('.cualidades').forEach(g=>C.forEach(([e,t])=>{
+  const b=document.createElement('button');
+  b.dataset.c=t; b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<span class="pic">${e}</span>${t}`;
+  b.onclick=()=>{
+    const si=!elegidas.has(t);
+    si?elegidas.add(t):elegidas.delete(t);
+    $$(`[data-c="${t}"]`).forEach(x=>{x.classList.toggle('sel',si);x.setAttribute('aria-pressed',si)});
+    g.nextElementSibling.textContent=si?`¡Qué bien! Reconocer que tienes la cualidad “${t}” te ayuda a quererte.`:'';
+  };
+  g.append(b);
+}));
+
+// En cada pregunta la PRIMERA opción es la correcta; se mezclan al mostrar.
+const casos=[
+ ['María está aprendiendo a leer, pero se equivoca algunas veces. ¿Qué debería hacer?',
+  [['Seguir practicando y confiar en que puede aprender.','¡Muy bien! Practicando se aprende.'],['Dejar de intentarlo porque no puede.','Si lo deja, no podrá mejorar. Equivocarse es parte de aprender.'],['Decir que nunca podrá hacerlo.','Pensar así la desanima. Ella sí puede aprender poco a poco.']]],
+ ['Pedro usa lentes y piensa que se ve raro. ¿Qué le dirías?',
+  [['Que es único y valioso tal como es.','¡Muy bien! Ser diferente no nos hace menos.'],['Que esconda sus lentes.','Los lentes le ayudan a ver. No tiene por qué esconderlos.'],['Que trate de ser igual a todos.','Nadie es igual a otro, y eso está bien.']]]
+];
+const quiz=[
+ ['¿Qué significa conocernos a nosotros mismos?','Saber cuáles son nuestros gustos, cualidades y habilidades.','Copiar todo lo que hacen los demás.','Pensar que no tenemos ninguna habilidad.'],
+ ['¿Qué son las cualidades?','Características positivas que tenemos.','Los objetos que utilizamos.','Las cosas que no podemos hacer.'],
+ ['¿Qué significa tener autoestima?','Querernos, valorarnos y reconocer que somos importantes.','Creer que somos mejores que todos.','Compararnos constantemente con los demás.'],
+ ['Si me equivoco al realizar una actividad, ¿qué debo hacer?','Seguir practicando y confiar en mis capacidades.','Rendirme y no volver a intentarlo.','Sentirme incapaz de aprender.'],
+ ['¿Por qué debemos valorarnos?','Porque cada persona es única y tiene cualidades especiales.','Porque debemos ser iguales a los demás.','Porque solo algunas personas son importantes.']
+];
+
+function pregunta(donde,texto,opciones,alResponder){
+  const d=document.createElement('div');
+  d.className='box'; d.style.marginBottom='12px';
+  d.innerHTML=`<p>${texto}</p><div class="opts"></div><p class="msg" aria-live="polite"></p>`;
+  const msg=d.querySelector('.msg'); let primero=true;
+  opciones.map((o,i)=>({o,i,r:Math.random()})).sort((a,b)=>a.r-b.r).forEach(({o,i})=>{
+    const b=document.createElement('button'); b.textContent=o[0];
+    b.onclick=()=>{
+      const bien=i===0;
+      d.querySelectorAll('button').forEach(x=>{x.classList.remove('ok','no');x.disabled=bien});
+      b.classList.add(bien?'ok':'no');
+      msg.className='msg '+(bien?'ok':'no'); msg.textContent=o[1];
+      alResponder?.(bien,primero); primero=false;
+    };
+    d.querySelector('.opts').append(b);
+  });
+  $(donde).append(d);
+}
+casos.forEach(([t,o])=>pregunta('#casos',t,o));
+
+let puntos=0, resueltas=0;
+quiz.forEach(([t,...o],n)=>pregunta('#quiz',`${n+1}. ${t}`,
+  o.map((x,i)=>[x,i===0?'✅ ¡Correcto! '+x:'❌ Casi. Piénsalo otra vez e inténtalo de nuevo.']),
+  (bien,primero)=>{
+    if(!bien)return;
+    resueltas++; if(primero)puntos++;
+    if(resueltas===quiz.length)$('#nota').textContent=`⭐ Acertaste ${puntos} de ${quiz.length} al primer intento.`;
+  }));
+ir(0);
+</script>
+</body>
+</html>
